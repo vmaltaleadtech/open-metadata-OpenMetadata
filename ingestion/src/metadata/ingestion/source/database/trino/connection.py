@@ -250,9 +250,9 @@ class TrinoConnection(BaseConnection[TrinoConnectionConfig, Engine]):
         return {
             "authType": "basic",
             "username": connection.username,
-            "password": auth_type.password.get_secret_value()
-            if auth_type.password
-            else None,
+            "password": (
+                auth_type.password.get_secret_value() if auth_type.password else None
+            ),
         }
 
     @staticmethod

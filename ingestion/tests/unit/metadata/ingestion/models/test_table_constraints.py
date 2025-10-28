@@ -211,7 +211,7 @@ class TableConstraintsHandlerTest(TestCase):
                 TableConstraint(
                     constraintType=ConstraintType.UNIQUE,
                     columns=["username"],  # New constraint
-                )
+                ),
                 # Note: FOREIGN_KEY is missing
             ]
         )

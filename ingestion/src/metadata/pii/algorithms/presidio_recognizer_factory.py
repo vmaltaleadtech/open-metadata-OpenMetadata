@@ -171,9 +171,11 @@ class PresidioRecognizerFactory:
                 PresidioPattern(
                     name=f"context_{context_word}",
                     regex=pattern,
-                    score=(config.minScore + config.maxScore) / 2
-                    if config.minScore and config.maxScore
-                    else 0.6,
+                    score=(
+                        (config.minScore + config.maxScore) / 2
+                        if config.minScore and config.maxScore
+                        else 0.6
+                    ),
                 )
             )
 
@@ -270,9 +272,9 @@ class RecognizerRegistry:
             return
 
         tag_fqn = cast(str, tag.fullyQualifiedName)
-        self.recognizers[
-            tag_fqn
-        ] = PresidioRecognizerFactory.create_recognizers_for_tag(tag)
+        self.recognizers[tag_fqn] = (
+            PresidioRecognizerFactory.create_recognizers_for_tag(tag)
+        )
         self.tag_priority[tag_fqn] = tag.autoClassificationPriority or 50
 
         # Calculate minimum confidence from all recognizers

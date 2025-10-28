@@ -1,4 +1,5 @@
 """Lightweight, typed helpers for entity CRUD operations in the SDK."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -455,10 +456,10 @@ class BaseEntity(Generic[TEntity, TCreate]):
         if isinstance(payload, dict):
             return cast(JsonDict, payload)
         if isinstance(payload, BaseModel):
-            json_result: Dict[
-                str, Any
-            ] = payload.model_dump(  # pyright: ignore[reportUnknownMemberType]
-                mode="json"
+            json_result: Dict[str, Any] = (
+                payload.model_dump(  # pyright: ignore[reportUnknownMemberType]
+                    mode="json"
+                )
             )
             return json_result
         raise TypeError("Expected mapping-compatible payload")

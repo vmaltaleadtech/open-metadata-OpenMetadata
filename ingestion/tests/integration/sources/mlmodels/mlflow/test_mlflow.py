@@ -71,9 +71,9 @@ def create_data(mlflow_environment):
 
     os.environ["AWS_ACCESS_KEY_ID"] = "minio"
     os.environ["AWS_SECRET_ACCESS_KEY"] = "password"
-    os.environ[
-        "MLFLOW_S3_ENDPOINT_URL"
-    ] = f"http://localhost:{mlflow_environment.minio_configs.exposed_port}"
+    os.environ["MLFLOW_S3_ENDPOINT_URL"] = (
+        f"http://localhost:{mlflow_environment.minio_configs.exposed_port}"
+    )
 
     np.random.seed(40)
 

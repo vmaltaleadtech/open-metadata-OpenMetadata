@@ -1100,9 +1100,11 @@ class SampleDataSource(
                 displayName=file_data.get("displayName"),
                 description=file_data.get("description"),
                 service=self.drive_service.fullyQualifiedName.root,
-                directory=directory_refs.get(file_data["directory"])
-                if file_data.get("directory")
-                else None,
+                directory=(
+                    directory_refs.get(file_data["directory"])
+                    if file_data.get("directory")
+                    else None
+                ),
                 fileType=file_data.get("fileType"),
                 mimeType=file_data.get("mimeType"),
                 fileExtension=file_data.get("fileExtension"),
@@ -2500,16 +2502,18 @@ class SampleDataSource(
                         description=random.choice(
                             [f"This is {table_name} description.", None]
                         ),
-                        owners=random.choice(
-                            [
-                                EntityReferenceList(
-                                    [EntityReference(id=owner.id, type="user")]
-                                ),
-                                None,
-                            ]
-                        )
-                        if owner
-                        else None,
+                        owners=(
+                            random.choice(
+                                [
+                                    EntityReferenceList(
+                                        [EntityReference(id=owner.id, type="user")]
+                                    ),
+                                    None,
+                                ]
+                            )
+                            if owner
+                            else None
+                        ),
                     )
                 )
                 yield table_request

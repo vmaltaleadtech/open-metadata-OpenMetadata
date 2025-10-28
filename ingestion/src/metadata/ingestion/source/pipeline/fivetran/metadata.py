@@ -174,10 +174,10 @@ class FivetranSource(PipelineServiceSource):
             entity=DatabaseService, fqn=pipeline_details.source.get("schema")
         )
         if not source_service:
-            es_resp: Union[
-                List[DatabaseService], None
-            ] = self.metadata.es_search_from_fqn(
-                DatabaseService, pipeline_details.source.get("schema", "")
+            es_resp: Union[List[DatabaseService], None] = (
+                self.metadata.es_search_from_fqn(
+                    DatabaseService, pipeline_details.source.get("schema", "")
+                )
             )
             if es_resp and len(es_resp) > 0 and es_resp[0].fullyQualifiedName:
                 source_service = self.metadata.get_by_name(

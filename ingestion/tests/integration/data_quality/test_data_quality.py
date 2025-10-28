@@ -1,4 +1,5 @@
 """Data quality integration tests"""
+
 import json
 import sys
 from pathlib import Path

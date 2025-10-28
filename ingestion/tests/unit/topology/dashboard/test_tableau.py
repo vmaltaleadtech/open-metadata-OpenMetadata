@@ -1,6 +1,7 @@
 """
 Test Tableau Dashboard
 """
+
 import uuid
 from datetime import datetime, timedelta
 from types import SimpleNamespace
@@ -380,20 +381,24 @@ class TableauUnitTest(TestCase):
             return_value=mock_dashboard_details_list,
         ):
 
-            with patch.object(
-                self.tableau,
-                "get_project_names",
-                side_effect=lambda dashboard_details: project_names_return_map[
-                    dashboard_details.name
-                ],
-            ), patch.object(
-                self.tableau,
-                "get_dashboards_list",
-                return_value=mock_dashboard_details_list,
-            ), patch.object(
-                self.tableau,
-                "get_dashboard_details",
-                side_effect=lambda x: x,
+            with (
+                patch.object(
+                    self.tableau,
+                    "get_project_names",
+                    side_effect=lambda dashboard_details: project_names_return_map[
+                        dashboard_details.name
+                    ],
+                ),
+                patch.object(
+                    self.tableau,
+                    "get_dashboards_list",
+                    return_value=mock_dashboard_details_list,
+                ),
+                patch.object(
+                    self.tableau,
+                    "get_dashboard_details",
+                    side_effect=lambda x: x,
+                ),
             ):
                 dashboards = list(self.tableau.get_dashboard())
                 self.assertEqual(len(dashboards), 1)
@@ -413,20 +418,24 @@ class TableauUnitTest(TestCase):
             return_value=mock_dashboard_details_list,
         ):
 
-            with patch.object(
-                self.tableau,
-                "get_project_names",
-                side_effect=lambda dashboard_details: project_names_return_map[
-                    dashboard_details.name
-                ],
-            ), patch.object(
-                self.tableau,
-                "get_dashboards_list",
-                return_value=mock_dashboard_details_list,
-            ), patch.object(
-                self.tableau,
-                "get_dashboard_details",
-                side_effect=lambda x: x,
+            with (
+                patch.object(
+                    self.tableau,
+                    "get_project_names",
+                    side_effect=lambda dashboard_details: project_names_return_map[
+                        dashboard_details.name
+                    ],
+                ),
+                patch.object(
+                    self.tableau,
+                    "get_dashboards_list",
+                    return_value=mock_dashboard_details_list,
+                ),
+                patch.object(
+                    self.tableau,
+                    "get_dashboard_details",
+                    side_effect=lambda x: x,
+                ),
             ):
                 dashboards = list(self.tableau.get_dashboard())
                 self.assertEqual(len(dashboards), 3)
@@ -447,20 +456,24 @@ class TableauUnitTest(TestCase):
             return_value=mock_dashboard_details_list,
         ):
 
-            with patch.object(
-                self.tableau,
-                "get_project_names",
-                side_effect=lambda dashboard_details: project_names_return_map[
-                    dashboard_details.name
-                ],
-            ), patch.object(
-                self.tableau,
-                "get_dashboards_list",
-                return_value=mock_dashboard_details_list,
-            ), patch.object(
-                self.tableau,
-                "get_dashboard_details",
-                side_effect=lambda x: x,
+            with (
+                patch.object(
+                    self.tableau,
+                    "get_project_names",
+                    side_effect=lambda dashboard_details: project_names_return_map[
+                        dashboard_details.name
+                    ],
+                ),
+                patch.object(
+                    self.tableau,
+                    "get_dashboards_list",
+                    return_value=mock_dashboard_details_list,
+                ),
+                patch.object(
+                    self.tableau,
+                    "get_dashboard_details",
+                    side_effect=lambda x: x,
+                ),
             ):
                 dashboards = list(self.tableau.get_dashboard())
                 self.assertEqual(len(dashboards), 0)

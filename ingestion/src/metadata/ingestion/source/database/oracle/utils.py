@@ -9,7 +9,7 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 """
-Utils module to define overrided sqlalchamy methods 
+Utils module to define overrided sqlalchamy methods
 """
 # pylint: disable=protected-access,unused-argument
 import re
@@ -83,13 +83,13 @@ def get_all_view_definitions(self, connection, query):
     result = connection.execute(query)
     for view in result:
         if hasattr(view, "view_def") and hasattr(view, "schema"):
-            self.all_view_definitions[
-                (view.view_name, view.schema)
-            ] = f"CREATE OR REPLACE VIEW {view.view_name} AS {view.view_def}"
+            self.all_view_definitions[(view.view_name, view.schema)] = (
+                f"CREATE OR REPLACE VIEW {view.view_name} AS {view.view_def}"
+            )
         elif hasattr(view, "VIEW_DEF") and hasattr(view, "SCHEMA"):
-            self.all_view_definitions[
-                (view.VIEW_NAME, view.SCHEMA)
-            ] = f"CREATE OR REPLACE VIEW {view.VIEW_NAME} AS {view.VIEW_DEF}"
+            self.all_view_definitions[(view.VIEW_NAME, view.SCHEMA)] = (
+                f"CREATE OR REPLACE VIEW {view.VIEW_NAME} AS {view.VIEW_DEF}"
+            )
 
 
 def _get_col_type(

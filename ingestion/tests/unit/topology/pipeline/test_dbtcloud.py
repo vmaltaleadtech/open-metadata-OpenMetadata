@@ -999,11 +999,14 @@ class DBTCloudUnitTest(TestCase):
             mock_get_by_name.side_effect = get_by_name_side_effect
 
             # Mock the graphql client's post method
-            with patch.object(
-                self.dbtcloud.client, "get_models_and_seeds_details"
-            ) as mock_get_parents, patch.object(
-                self.dbtcloud.client, "get_model_details"
-            ) as mock_get_models:
+            with (
+                patch.object(
+                    self.dbtcloud.client, "get_models_and_seeds_details"
+                ) as mock_get_parents,
+                patch.object(
+                    self.dbtcloud.client, "get_model_details"
+                ) as mock_get_models,
+            ):
 
                 mock_get_parents.return_value = [
                     DBTModel(

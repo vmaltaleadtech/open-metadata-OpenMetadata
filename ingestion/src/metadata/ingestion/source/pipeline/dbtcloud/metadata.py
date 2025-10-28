@@ -315,9 +315,11 @@ class DbtcloudSource(PipelineServiceSource):
                 pipeline_status = PipelineStatus(
                     executionStatus=task_status.executionStatus,
                     taskStatus=[task_status],
-                    timestamp=task_status.endTime
-                    if task_status.endTime
-                    else task_status.startTime,
+                    timestamp=(
+                        task_status.endTime
+                        if task_status.endTime
+                        else task_status.startTime
+                    ),
                 )
 
                 yield Either(

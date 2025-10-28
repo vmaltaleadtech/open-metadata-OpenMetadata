@@ -122,12 +122,12 @@ class BaseColumnValuesToBeBetweenValidator(BaseTestValidator):
             ],
             row_count=row_count,
             failed_rows=failed_rows,
-            min_bound=min_bound
-            if not isinstance(min_bound, (datetime, date))
-            else None,
-            max_bound=max_bound
-            if not isinstance(min_bound, (datetime, date))
-            else None,
+            min_bound=(
+                min_bound if not isinstance(min_bound, (datetime, date)) else None
+            ),
+            max_bound=(
+                max_bound if not isinstance(min_bound, (datetime, date)) else None
+            ),
         )
 
     @abstractmethod

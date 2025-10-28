@@ -54,7 +54,7 @@ class ProfilerDef(BaseModel):
     """
 
     name: str  # Profiler name
-    timeout_seconds: Optional[
-        int
-    ] = None  # Stop running a query after X seconds and continue
+    timeout_seconds: Optional[int] = (
+        None  # Stop running a query after X seconds and continue
+    )
     metrics: Optional[List[ValidMetric]] = None

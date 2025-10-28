@@ -51,11 +51,9 @@ class TableParameterSetter(Protocol):
         extra_columns,
         case_sensitive_columns,
         service_url: Optional[Union[str, dict]],
-    ) -> TableParameter:
-        ...
+    ) -> TableParameter: ...
 
-    def get_service_connection_config(self, service: DatabaseService):
-        ...
+    def get_service_connection_config(self, service: DatabaseService): ...
 
 
 def get_service_url(

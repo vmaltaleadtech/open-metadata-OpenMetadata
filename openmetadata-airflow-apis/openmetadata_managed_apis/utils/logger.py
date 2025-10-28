@@ -63,7 +63,7 @@ def utils_logger():
 
 
 def set_operator_logger(
-    workflow_config: Union[OpenMetadataWorkflowConfig, OpenMetadataApplicationConfig]
+    workflow_config: Union[OpenMetadataWorkflowConfig, OpenMetadataApplicationConfig],
 ) -> None:
     """
     Handle logging for the Python Operator that

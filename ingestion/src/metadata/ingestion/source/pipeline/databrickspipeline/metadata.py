@@ -777,7 +777,9 @@ class DatabrickspipelineSource(PipelineServiceSource):
 
             for idx, lib_path in enumerate(expanded_paths, 1):
                 try:
-                    logger.info(f"\n📓 Notebook {idx}/{len(expanded_paths)}: {lib_path}")
+                    logger.info(
+                        f"\n📓 Notebook {idx}/{len(expanded_paths)}: {lib_path}"
+                    )
                     logger.info(f"⟳ Exporting notebook source code...")
 
                     source_code = self.client.export_notebook_source(lib_path)
@@ -932,11 +934,14 @@ class DatabrickspipelineSource(PipelineServiceSource):
                                                             type="topic",
                                                         ),
                                                         toEntity=EntityReference(
-                                                            id=target_table.id.root
-                                                            if hasattr(
-                                                                target_table.id, "root"
-                                                            )
-                                                            else target_table.id,
+                                                            id=(
+                                                                target_table.id.root
+                                                                if hasattr(
+                                                                    target_table.id,
+                                                                    "root",
+                                                                )
+                                                                else target_table.id
+                                                            ),
                                                             type="table",
                                                         ),
                                                         lineageDetails=LineageDetails(
@@ -1024,12 +1029,14 @@ class DatabrickspipelineSource(PipelineServiceSource):
                                                                     type="container",
                                                                 ),
                                                                 toEntity=EntityReference(
-                                                                    id=target_table.id.root
-                                                                    if hasattr(
-                                                                        target_table.id,
-                                                                        "root",
-                                                                    )
-                                                                    else target_table.id,
+                                                                    id=(
+                                                                        target_table.id.root
+                                                                        if hasattr(
+                                                                            target_table.id,
+                                                                            "root",
+                                                                        )
+                                                                        else target_table.id
+                                                                    ),
                                                                     type="table",
                                                                 ),
                                                                 lineageDetails=LineageDetails(
@@ -1091,19 +1098,23 @@ class DatabrickspipelineSource(PipelineServiceSource):
                                             right=AddLineageRequest(
                                                 edge=EntitiesEdge(
                                                     fromEntity=EntityReference(
-                                                        id=source_table.id.root
-                                                        if hasattr(
-                                                            source_table.id, "root"
-                                                        )
-                                                        else source_table.id,
+                                                        id=(
+                                                            source_table.id.root
+                                                            if hasattr(
+                                                                source_table.id, "root"
+                                                            )
+                                                            else source_table.id
+                                                        ),
                                                         type="table",
                                                     ),
                                                     toEntity=EntityReference(
-                                                        id=target_table.id.root
-                                                        if hasattr(
-                                                            target_table.id, "root"
-                                                        )
-                                                        else target_table.id,
+                                                        id=(
+                                                            target_table.id.root
+                                                            if hasattr(
+                                                                target_table.id, "root"
+                                                            )
+                                                            else target_table.id
+                                                        ),
                                                         type="table",
                                                     ),
                                                     lineageDetails=LineageDetails(

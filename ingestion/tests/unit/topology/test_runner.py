@@ -47,19 +47,19 @@ class MockTable(BaseModel):
 
 
 class MockTopology(ServiceTopology):
-    root: Annotated[
-        TopologyNode, Field(description="Root node for the topology")
-    ] = TopologyNode(
-        producer="get_schemas",
-        stages=[
-            NodeStage(
-                type_=MockSchema,
-                processor="yield_schemas",
-                context="schemas",
-            )
-        ],
-        children=["tables"],
-        post_process=["yield_hello"],
+    root: Annotated[TopologyNode, Field(description="Root node for the topology")] = (
+        TopologyNode(
+            producer="get_schemas",
+            stages=[
+                NodeStage(
+                    type_=MockSchema,
+                    processor="yield_schemas",
+                    context="schemas",
+                )
+            ],
+            children=["tables"],
+            post_process=["yield_hello"],
+        )
     )
     tables: Annotated[TopologyNode, Field(description="Ingest tables")] = TopologyNode(
         producer="get_tables",

@@ -80,9 +80,9 @@ class OMetaTableMixin:
                         if isinstance(value, bytes):
                             # Convert binary data to Base64-encoded string
                             try:
-                                row[
-                                    col_idx
-                                ] = f"[base64]{base64.b64encode(value).decode('ascii', errors='ignore')}"
+                                row[col_idx] = (
+                                    f"[base64]{base64.b64encode(value).decode('ascii', errors='ignore')}"
+                                )
                             except Exception as _:
                                 row[col_idx] = f"[binary]{value}"
 

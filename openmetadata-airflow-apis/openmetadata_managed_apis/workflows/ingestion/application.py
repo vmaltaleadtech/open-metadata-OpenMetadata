@@ -77,16 +77,18 @@ def build_application_workflow_config(
     application_workflow_config = OpenMetadataApplicationConfig(
         sourcePythonClass=application_pipeline_conf.sourcePythonClass,
         # We pass the generic class and let each app cast the actual object
-        appConfig=AppConfig(
-            root=application_pipeline_conf.appConfig.root,
-        )
-        if application_pipeline_conf.appConfig
-        else None,
-        appPrivateConfig=PrivateConfig(
-            root=application_pipeline_conf.appPrivateConfig.root
-        )
-        if application_pipeline_conf.appPrivateConfig
-        else None,
+        appConfig=(
+            AppConfig(
+                root=application_pipeline_conf.appConfig.root,
+            )
+            if application_pipeline_conf.appConfig
+            else None
+        ),
+        appPrivateConfig=(
+            PrivateConfig(root=application_pipeline_conf.appPrivateConfig.root)
+            if application_pipeline_conf.appPrivateConfig
+            else None
+        ),
         workflowConfig=build_workflow_config_property(ingestion_pipeline),
         ingestionPipelineFQN=ingestion_pipeline.fullyQualifiedName.root,
         enableStreamableLogs=ingestion_pipeline.enableStreamableLogs,

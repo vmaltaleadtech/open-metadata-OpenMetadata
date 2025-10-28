@@ -44,6 +44,7 @@ logger = utils_logger()
 
 OLD_POSTGRES_VERSION = "130000"
 
+
 # pylint: disable=unused-argument,too-many-arguments,invalid-name,too-many-locals
 def get_etable_owner(self, connection, table_name=None, schema=None):
     """Return all owners.

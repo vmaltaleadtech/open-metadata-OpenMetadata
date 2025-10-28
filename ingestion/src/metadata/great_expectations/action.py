@@ -146,9 +146,11 @@ class OpenMetadataValidationAction(ValidationAction):
         if isinstance(check_point_spec, SqlAlchemyDatasourceBatchSpec):
             execution_engine_url = self._get_execution_engine_url(data_asset)
             table_entity = self._get_table_entity(
-                execution_engine_url.database
-                if not self.database_name
-                else self.database_name,
+                (
+                    execution_engine_url.database
+                    if not self.database_name
+                    else self.database_name
+                ),
                 check_point_spec.get("schema_name", self.schema_name),
                 check_point_spec.get("table_name"),
             )
@@ -166,7 +168,7 @@ class OpenMetadataValidationAction(ValidationAction):
 
     @staticmethod
     def _get_checkpoint_batch_spec(
-        data_asset: Union[Validator, DataAsset, Batch]
+        data_asset: Union[Validator, DataAsset, Batch],
     ) -> SqlAlchemyDatasourceBatchSpec:
         """Return run meta and check instance of data_asset
 
@@ -274,7 +276,7 @@ class OpenMetadataValidationAction(ValidationAction):
 
     @staticmethod
     def _get_execution_engine_url(
-        data_asset: Union[Validator, DataAsset, Batch]
+        data_asset: Union[Validator, DataAsset, Batch],
     ) -> URL:
         """Get execution engine used to run the expectation
 
@@ -532,9 +534,11 @@ class OpenMetadataValidationAction(ValidationAction):
                 test_definition_description=result["expectation_config"][
                     "expectation_type"
                 ].replace("_", " "),
-                entity_type=EntityType.COLUMN
-                if "column" in result["expectation_config"]["kwargs"]
-                else EntityType.TABLE,
+                entity_type=(
+                    EntityType.COLUMN
+                    if "column" in result["expectation_config"]["kwargs"]
+                    else EntityType.TABLE
+                ),
                 test_platforms=[TestPlatform.GreatExpectations],
                 test_case_parameter_definition=self._get_test_case_params_definition(
                     result
@@ -561,9 +565,11 @@ class OpenMetadataValidationAction(ValidationAction):
             self.ometa_conn.add_test_case_results(
                 test_results=TestCaseResult(
                     timestamp=Timestamp(int(datetime.now().timestamp() * 1000)),
-                    testCaseStatus=TestCaseStatus.Success
-                    if result["success"]
-                    else TestCaseStatus.Failed,
+                    testCaseStatus=(
+                        TestCaseStatus.Success
+                        if result["success"]
+                        else TestCaseStatus.Failed
+                    ),
                     testResultValue=self._get_test_result_value(result),
                 ),  # type: ignore
                 test_case_fqn=test_case.fullyQualifiedName.root,

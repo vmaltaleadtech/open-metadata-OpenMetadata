@@ -44,6 +44,7 @@ TEST_CASE_SUPPORT_ROW_LEVEL_PASS_FAILED = {
     "tableCustomSQLQuery",
 }
 
+
 # pylint: disable=line-too-long
 @pytest.mark.parametrize(
     "test_case_name,test_case_type,test_type,expected",
@@ -675,11 +676,15 @@ def test_column_values_to_be_in_set_dimensional_validation(create_sqlite_table):
         },  # Alice not in allowed set
     ]
 
-    with patch.object(test_handler, "_run_results", return_value=23), patch.object(
-        test_handler,
-        "_execute_with_others_aggregation",
-        return_value=mock_dimensional_data,
-    ), patch.object(test_handler, "_get_column_name") as mock_get_column:
+    with (
+        patch.object(test_handler, "_run_results", return_value=23),
+        patch.object(
+            test_handler,
+            "_execute_with_others_aggregation",
+            return_value=mock_dimensional_data,
+        ),
+        patch.object(test_handler, "_get_column_name") as mock_get_column,
+    ):
 
         # Mock column objects with required attributes for COUNT_IN_SET metric
         from unittest.mock import MagicMock
@@ -785,9 +790,10 @@ def test_column_values_to_be_in_set_invalid_dimension_column(create_sqlite_table
     assert test_handler.is_dimensional_test()
 
     # Mock column resolution to raise ValueError for invalid column
-    with patch.object(test_handler, "_run_results", return_value=23), patch.object(
-        test_handler, "_get_column_name"
-    ) as mock_get_column:
+    with (
+        patch.object(test_handler, "_run_results", return_value=23),
+        patch.object(test_handler, "_get_column_name") as mock_get_column,
+    ):
 
         # Mock main column resolution
         from unittest.mock import MagicMock

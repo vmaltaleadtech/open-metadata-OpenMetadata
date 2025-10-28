@@ -92,6 +92,7 @@ logger = ingestion_logger()
 UNITY_CATALOG_TAG = "UNITY CATALOG TAG"
 UNITY_CATALOG_TAG_CLASSIFICATION = "UNITY CATALOG TAG CLASSIFICATION"
 
+
 # pylint: disable=protected-access
 class UnitycatalogSource(
     ExternalTableLineageMixin, DatabaseServiceSource, MultiDBSource
@@ -336,9 +337,9 @@ class UnitycatalogSource(
         schema_name = self.context.get().database_schema
         db_name = self.context.get().database
         if table.storage_location and not table.storage_location.startswith("dbfs"):
-            self.external_location_map[
-                (db_name, schema_name, table_name)
-            ] = table.storage_location
+            self.external_location_map[(db_name, schema_name, table_name)] = (
+                table.storage_location
+            )
         try:
             columns = list(self.get_columns(table_name, table.columns))
             (

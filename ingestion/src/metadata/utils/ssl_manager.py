@@ -287,9 +287,9 @@ def check_ssl_and_init(
 def _(connection) -> Union[SSLManager, None]:
     service_connection = cast(MatillionConnection, connection)
     if service_connection.connection:
-        ssl: Optional[
-            verifySSLConfig.SslConfig
-        ] = service_connection.connection.sslConfig
+        ssl: Optional[verifySSLConfig.SslConfig] = (
+            service_connection.connection.sslConfig
+        )
         if ssl and ssl.root.caCertificate:
             ssl_dict: dict[str, Union[CustomSecretStr, None]] = {
                 "ca": ssl.root.caCertificate
@@ -349,12 +349,12 @@ def _(connection):
 def _(connection, *args, **kwargs):
 
     service_connection: KafkaConnection = cast(KafkaConnection, connection)
-    ssl_consumer_config: Optional[
-        verifySSLConfig.SslConfig
-    ] = service_connection.consumerConfigSSL
-    ssl_schema_registry: Optional[
-        verifySSLConfig.SslConfig
-    ] = service_connection.schemaRegistrySSL
+    ssl_consumer_config: Optional[verifySSLConfig.SslConfig] = (
+        service_connection.consumerConfigSSL
+    )
+    ssl_schema_registry: Optional[verifySSLConfig.SslConfig] = (
+        service_connection.schemaRegistrySSL
+    )
 
     ssl_consumer_config_dict = {}
 

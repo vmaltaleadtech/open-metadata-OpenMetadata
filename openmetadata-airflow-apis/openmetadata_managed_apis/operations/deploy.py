@@ -64,10 +64,10 @@ def dump_with_safe_jwt(ingestion_pipeline: IngestionPipeline) -> str:
     Then, the client will pick up the right secret when the workflow is triggered.
     """
     pipeline_json = ingestion_pipeline.model_dump(mode="json", exclude_defaults=False)
-    pipeline_json["openMetadataServerConnection"]["securityConfig"][
-        "jwtToken"
-    ] = ingestion_pipeline.openMetadataServerConnection.securityConfig.jwtToken.get_secret_value(
-        skip_secret_manager=True
+    pipeline_json["openMetadataServerConnection"]["securityConfig"]["jwtToken"] = (
+        ingestion_pipeline.openMetadataServerConnection.securityConfig.jwtToken.get_secret_value(
+            skip_secret_manager=True
+        )
     )
     return json.dumps(pipeline_json, ensure_ascii=True)
 

@@ -1,4 +1,5 @@
 """Lineage API with a fluent interface."""
+
 from __future__ import annotations
 
 import asyncio

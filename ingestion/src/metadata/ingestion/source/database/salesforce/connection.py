@@ -37,9 +37,11 @@ def get_connection(connection: SalesforceConnection) -> Salesforce:
     return Salesforce(
         username=connection.username,
         password=connection.password.get_secret_value(),
-        security_token=connection.securityToken.get_secret_value()
-        if connection.securityToken
-        else "",
+        security_token=(
+            connection.securityToken.get_secret_value()
+            if connection.securityToken
+            else ""
+        ),
         organizationId=connection.organizationId if connection.organizationId else "",
         domain=connection.salesforceDomain,
         version=connection.salesforceApiVersion,

@@ -30,8 +30,7 @@ class PresidioRecognizerResultPatcher(Protocol):
 
     def __call__(
         self, recognizer_results: Sequence[RecognizerResult], text: str
-    ) -> Sequence[RecognizerResult]:
-        ...
+    ) -> Sequence[RecognizerResult]: ...
 
 
 def combine_patchers(

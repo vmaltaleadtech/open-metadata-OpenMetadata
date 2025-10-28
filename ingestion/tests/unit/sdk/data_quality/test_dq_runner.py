@@ -1,6 +1,7 @@
 """
 Unit tests for DQ as Code TestRunner
 """
+
 from tempfile import NamedTemporaryFile
 from typing import Generator
 from unittest.mock import MagicMock, Mock, create_autospec, patch
