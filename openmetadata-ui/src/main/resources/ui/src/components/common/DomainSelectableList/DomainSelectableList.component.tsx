@@ -66,6 +66,7 @@ const DomainSelectableList = ({
   selectedDomain,
   showAllDomains = false,
   wrapInButton = true,
+  overlayClassName,
 }: DomainSelectableListProps) => {
   const { t } = useTranslation();
   const [popupVisible, setPopupVisible] = useState(false);
@@ -93,8 +94,19 @@ const DomainSelectableList = ({
     async (domains: EntityReference[]) => {
       if (multiple) {
         await onUpdate(domains);
-      } else {
+        setPopupVisible(false);
+
+        return;
+      }
+
+      // Handle single domain mode
+      if (domains.length > 0) {
         await onUpdate(domains[0]);
+      } else {
+        // Pass undefined for empty selection in single domain mode
+        await onUpdate(
+          undefined as unknown as EntityReference | EntityReference[]
+        );
       }
 
       setPopupVisible(false);
@@ -128,7 +140,7 @@ const DomainSelectableList = ({
         }
         getPopupContainer={getVisiblePopupContainer}
         open={popupVisible}
-        overlayClassName="domain-select-popover w-400"
+        overlayClassName={`domain-select-popover w-400 ${overlayClassName}`}
         placement="bottomRight"
         showArrow={false}
         trigger="click"
